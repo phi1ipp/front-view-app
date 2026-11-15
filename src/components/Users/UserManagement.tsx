@@ -4,6 +4,7 @@ import { UserModal } from './UserModal';
 import { ScreenLayout, DeleteModal } from '../shared';
 import { User } from '../../types/types';
 import { API_ENDPOINTS } from '../../types/api';
+import { downloadFromUrl } from '../../utils/downloadFile';
 
 export const UserManagement: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);
@@ -13,6 +14,7 @@ export const UserManagement: React.FC = () => {
   const [selectedUserId, setSelectedUserId] = useState<string>('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isExporting, setIsExporting] = useState(false);
 
   useEffect(() => {
     fetchUsers();
@@ -31,6 +33,19 @@ export const UserManagement: React.FC = () => {
   const handleCreateUser = () => {
     setSelectedUser(undefined);
     setIsUserModalOpen(true);
+  };
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      await downloadFromUrl(API_ENDPOINTS.USERS_EXPORT, 'users.xlsx');
+    } catch (error) {
+      console.error('Error exporting Users:', error);
+      setErrorMessage('Failed to export Users.');
+      setTimeout(() => setErrorMessage(''), 5000);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const handleEditUser = (user: User) => {
@@ -112,6 +127,8 @@ export const UserManagement: React.FC = () => {
     <ScreenLayout
       title="Users"
       onCreate={handleCreateUser}
+      onExport={handleExport}
+      isExporting={isExporting}
       successMessage={successMessage}
       errorMessage={errorMessage}
     >

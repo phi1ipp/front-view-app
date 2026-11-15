@@ -4,6 +4,7 @@ import { ExclusionTable } from './ExclusionTable';
 import { ExclusionModal } from './ExclusionModal';
 import { Exclusion } from '../../types/types';
 import { API_ENDPOINTS } from '../../types/api';
+import { downloadFromUrl } from '../../utils/downloadFile';
 
 export const Exclusions: React.FC = () => {
   const [exclusions, setExclusions] = useState<Exclusion[]>([]);
@@ -13,6 +14,7 @@ export const Exclusions: React.FC = () => {
   const [selectedExclusionId, setSelectedExclusionId] = useState<string>('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isExporting, setIsExporting] = useState(false);
 
   useEffect(() => {
     fetchExclusions();
@@ -34,6 +36,19 @@ export const Exclusions: React.FC = () => {
   const handleCreateExclusion = () => {
     setSelectedExclusion(undefined);
     setIsExclusionModalOpen(true);
+  };
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      await downloadFromUrl(API_ENDPOINTS.EXCLUSIONS_EXPORT, 'exclusions.xlsx');
+    } catch (error) {
+      console.error('Error exporting Exclusions:', error);
+      setErrorMessage('Failed to export Exclusions.');
+      setTimeout(() => setErrorMessage(''), 5000);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const handleEditExclusion = (exclusion: Exclusion) => {
@@ -106,6 +121,8 @@ export const Exclusions: React.FC = () => {
     <ScreenLayout
       title="Exclusions"
       onCreate={handleCreateExclusion}
+      onExport={handleExport}
+      isExporting={isExporting}
       successMessage={successMessage}
       errorMessage={errorMessage}
     >

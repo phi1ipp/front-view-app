@@ -16,9 +16,11 @@ export const API_ENDPOINTS = {
 
     //Exclusions
     EXCLUSIONS: `${BASE_URL}/exclusion`,
+    EXCLUSIONS_EXPORT: `${BASE_URL}/exclusion/export`,
 
     //Users
     USERS: `${BASE_URL}/user`,
+    USERS_EXPORT: `${BASE_URL}/user/export`,
 
     //Connections
     CONNECTIONS : `${BASE_URL}/connection`,
@@ -26,8 +28,10 @@ export const API_ENDPOINTS = {
 
      //Controls
      CONTROLS : `${BASE_URL}/control`,
+     CONTROLS_EXPORT: `${BASE_URL}/control/export`,
      //Entitlements
      ENTITLEMENTS : `${BASE_URL}/entitlement`,
+     ENTITLEMENTS_EXPORT: `${BASE_URL}/entitlement/export`,
      ENTITLEMENTS_ACCESSLIST: `${BASE_URL}/accessSet`,
      ACCESSLIST: `${BASE_URL}/access`,
 

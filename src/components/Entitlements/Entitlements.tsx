@@ -4,6 +4,7 @@ import { EntitlementTable } from './EntitlementTable';
 import { EntitlementModal } from './EntitlementModal';
 import { Entitlement } from '../../types/types';
 import { API_ENDPOINTS } from '../../types/api';
+import { downloadFromUrl } from '../../utils/downloadFile';
 
 export const Entitlements: React.FC = () => {
   const [entitlements, setEntitlements] = useState<Entitlement[]>([]);
@@ -13,6 +14,7 @@ export const Entitlements: React.FC = () => {
   const [selectedEntitlementId, setSelectedEntitlementId] = useState<string>('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isExporting, setIsExporting] = useState(false);
 
   useEffect(() => {
     fetchEntitlements();
@@ -39,6 +41,19 @@ export const Entitlements: React.FC = () => {
   const handleDeleteClick = (id: string) => {
     setSelectedEntitlementId(id);
     setIsDeleteModalOpen(true);
+  };
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      await downloadFromUrl(API_ENDPOINTS.ENTITLEMENTS_EXPORT, 'entitlements.xlsx');
+    } catch (error) {
+      console.error('Error exporting Entitlements:', error);
+      setErrorMessage('Failed to export Entitlements.');
+      setTimeout(() => setErrorMessage(''), 5000);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const handleEntitlementSubmit = async (entitlement: Entitlement) => {
@@ -100,6 +115,8 @@ export const Entitlements: React.FC = () => {
   return (
     <ScreenLayout
       title="Entitlements"
+      onExport={handleExport}
+      isExporting={isExporting}
       successMessage={successMessage}
       errorMessage={errorMessage}
     >

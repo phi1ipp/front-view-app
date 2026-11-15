@@ -4,6 +4,7 @@ import { Controls, GrcSaControl, GrcSodControl, isSodControl } from '../../types
 import { ControlTable } from './ControlTable';
 import { ControlModal } from './ControlModal';
 import { API_ENDPOINTS } from '../../types/api';
+import { downloadFromUrl } from '../../utils/downloadFile';
 
 export const ControlsComponent: React.FC = () => {
   const [controls, setControls] = useState<Controls[]>([]);
@@ -13,6 +14,7 @@ export const ControlsComponent: React.FC = () => {
   const [selectedControlId, setSelectedControlId] = useState<string>('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isExporting, setIsExporting] = useState(false);
 
   useEffect(() => {
     fetchControls();
@@ -97,6 +99,19 @@ export const ControlsComponent: React.FC = () => {
     setIsModalOpen(true);
   };
 
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      await downloadFromUrl(API_ENDPOINTS.CONTROLS_EXPORT, 'controls.xlsx');
+    } catch (error) {
+      console.error('Error exporting Controls:', error);
+      setErrorMessage('Failed to export Controls.');
+      setTimeout(() => setErrorMessage(''), 5000);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   const handleDeleteClick = (id: string) => {
     setSelectedControlId(id);
     setIsDeleteModalOpen(true);
@@ -106,6 +121,8 @@ export const ControlsComponent: React.FC = () => {
     <ScreenLayout
       title="Controls"
       onCreate={handleCreateControl}
+      onExport={handleExport}
+      isExporting={isExporting}
       successMessage={successMessage}
       errorMessage={errorMessage}
     >
