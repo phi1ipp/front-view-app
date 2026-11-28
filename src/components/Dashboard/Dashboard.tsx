@@ -18,6 +18,7 @@ import SettingsOff from './img/SettingsOff.svg';
 import SettingsOn from './img/SettingsOn.svg';
 import InfoOff from './img/InfoOff.svg';
 import InfoOn from './img/InfoOn.svg';
+import companyLogo from '../../assets/external/powl.png';
 import {ConnectionsComponent} from '../Connections/ConnectionsComponent';
 import {ControlsComponent} from '../Controls/ControlsComponent';
 import { CampaignComponent } from '../CampaignComponent/CampaignComponent';
@@ -135,7 +136,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <div>
         {/* Side Navigation */}
         <SideNav
-          logo="https://logo.stocklight.com/NASDAQ/POWL.png"
+          logo={companyLogo}
           sections={navSections}
           userInfo={{
             name: userName,

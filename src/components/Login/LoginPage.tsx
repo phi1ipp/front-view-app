@@ -7,6 +7,8 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { API_ENDPOINTS } from '../../types/api';
 import { VersionInfo } from '../../types/types';
+import companyLogo from '../../assets/external/powl.png';
+import userIcon from '../../assets/external/icon-user.svg';
 
 export const LoginPage: React.FC = () => {
 
@@ -149,7 +151,7 @@ export const LoginPage: React.FC = () => {
                 <div className={styles.loginForm}>
                   <img
                     loading="lazy"
-                    src="https://logo.stocklight.com/NASDAQ/POWL.png"
+                    src={companyLogo}
                     alt="Company Logo"
                     className={styles.logo}
                   />
@@ -158,14 +160,14 @@ export const LoginPage: React.FC = () => {
                       label="User Name 123456"
                       value={username}
                       onChange={setUsername}
-                      icon="https://cdn.builder.io/api/v1/image/assets/TEMP/612fb9c937453b33d31c2c41ec8ceb4a6515f3e19362262b1bc0343f0b6d299e?placeholderIfAbsent=true&apiKey=a425ac4ee7f44c4e8f299e4382456740"
+                      icon={userIcon}
                     />
                     <InputField
                       label="Password"
                       value={password}
                       onChange={setPassword}
                       type="password"
-                      icon="https://cdn.builder.io/api/v1/image/assets/TEMP/612fb9c937453b33d31c2c41ec8ceb4a6515f3e19362262b1bc0343f0b6d299e?placeholderIfAbsent=true&apiKey=a425ac4ee7f44c4e8f299e4382456740"
+                      icon={userIcon}
                     />
                     <Button label="Login" onClick={handleLogin}/>
                     {oidcEnabled && (
