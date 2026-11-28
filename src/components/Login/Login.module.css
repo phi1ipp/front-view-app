@@ -11,7 +11,7 @@
 
 
 .loginBackground {
-  background-image: url('https://d1emqz38fnux30.cloudfront.net/eyJidWNrZXQiOiJwb3dlbGxpbmQtcHJvZC1idWNrZXQiLCJrZXkiOiJpbWFnZXMvZnNhbmNoZXpfNUUxQTIzMzguanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo4Mn0sInJlc2l6ZSI6eyJ3aWR0aCI6MTUwMCwiaGVpZ2h0Ijo5OTksImZpdCI6ImNvdmVyIn0sInNoYXJwZW4iOnRydWV9fQ==');
+  background-image: url('../../assets/external/login-bg.webp');
   background-size: cover; /* Ensures the image covers the entire element */
   background-position: center; /* Centers the image */
   background-repeat: no-repeat; /* Prevents repeating the image */
