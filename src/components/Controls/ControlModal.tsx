@@ -62,13 +62,12 @@ export const ControlModal: React.FC<ControlModalProps> = ({
     };
 
     fetchEntitlements();
+  }, []);
 
-    if (control) {
-      setFormData(control);
-    } else {
-      setFormData(emptySa());
-    }
-  }, [control]);
+  useEffect(() => {
+    if (!isOpen) return;
+    setFormData(control ? { ...control } : emptySa());
+  }, [isOpen, control]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
