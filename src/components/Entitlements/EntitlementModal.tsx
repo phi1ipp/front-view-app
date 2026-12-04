@@ -24,6 +24,7 @@ export const EntitlementModal: React.FC<EntitlementModalProps> = ({
   };
 
   useEffect(() => {
+    if (!isOpen) return;
     fetchFunctions();
     if (entitlement) {
       setFormData({
@@ -41,7 +42,7 @@ export const EntitlementModal: React.FC<EntitlementModalProps> = ({
         accessSet: [],
       });
     }
-  }, [entitlement]);
+  }, [isOpen, entitlement]);
 
   const fetchFunctions = async () => {
     try {

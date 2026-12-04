@@ -32,12 +32,13 @@ export const UserModal: React.FC<UserModalProps> = ({ isOpen, onClose: close, us
   };
 
   useEffect(() => {
+    if (!isOpen) return;
     if (user) {
       setFormData({ ...user, password: '' });
     } else {
       setFormData({ username: '', fullName: '', email: '', password: '', enabled: true, isAdmin: false });
     }
-  }, [user]);
+  }, [isOpen, user]);
 
   const handlePasswordChange = (value: string) => {
     setFormData({ ...formData, password: value });

@@ -25,21 +25,22 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (connection) {
-      setFormData(connection);
-    } else {
-      setFormData({
-        id: 0,
-        name: '',
-        host: '',
-        port: '',
-        db: '',
-        user: '',
-        password: '',
-        type: 'service',
-      });
-    }
-  }, [connection]);
+    if (!isOpen) return;
+    setFormData(
+      connection
+        ? { ...connection }
+        : {
+            id: 0,
+            name: '',
+            host: '',
+            port: '',
+            db: '',
+            user: '',
+            password: '',
+            type: 'service',
+          }
+    );
+  }, [isOpen, connection]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
