@@ -1,13 +1,14 @@
 # front-view-app — Frontend
 
 ## Stack
-- React 19 + TypeScript (CRA)
+- React 19 + TypeScript (Vite)
 - React Router v7
 - Axios for API calls (withCredentials: true for session cookies)
 
 ## Key Config
-- `package.json:5` — `"proxy": "http://localhost:8080"` (dev only)
-- `src/setupProxy.js` — if custom proxy rules needed
+- `vite.config.ts` — dev server on port 3000 and explicit proxy prefixes to `http://localhost:8080`
+- `index.html` — Vite entry point at the project root (`/src/index.jsx`)
+- `build/` — production output (kept for the `grc-api` release workflow)
 
 ## Auth Flow
 1. User logs in via API `/login` (sets `JSESSIONID` cookie)
@@ -22,6 +23,9 @@
 4. Test with dev servers running
 
 ## Scripts
-- `npm start` — dev server (port 3000)
-- `npm run build` — production build
+- `npm start` — Vite dev server (port 3000)
+- `npm run build` — production build to `build/`
+- `npm run preview` — serve the production build locally
+- `npm test` — Vitest (single run)
+- `npm run typecheck` — `tsc --noEmit`
 - `npm run server` — json-server mock (port 13000)
